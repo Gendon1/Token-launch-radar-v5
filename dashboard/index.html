@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Launch Radar v5</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="strip">
+    <div class="strip-grid">
+      <div class="strip-item">
+        <span class="strip-label">Source</span>
+        <span class="strip-value">DefiLlama snapshot sealed · as_of 2026-11-14 · fetched 2026-11-14T01:18:33Z</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-label">Not claimed</span>
+        <span class="strip-value">Does not predict whether/when a token launches; implied value is this entry's claim, not a promise</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-label">Coverage</span>
+        <span class="strip-value">758 protocols · 40 watchlist · 178 rows</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-label">Limits</span>
+        <span class="strip-value">mcap from 128 comps only · odds from historical cohorts</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="toolbar">
+      <h1>Launch Radar v5</h1>
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search name..." aria-label="Search protocols">
+        <select id="cat-filter" aria-label="Filter by category"><option value="">All categories</option></select>
+        <label class="checkbox"><input type="checkbox" id="wl-only"> Watchlist only</label>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-board" aria-selected="true" data-tab="board">Board (178)</button>
+          <button role="tab" id="tab-wl" aria-selected="false" data-tab="wl">Watchlist only</button>
+        </div>
+      </div>
+    </section>
+    <section class="table-wrap">
+      <table id="board" role="grid">
+        <thead>
+          <tr>
+            <th data-sort="rank">Rank <span class="sort-arrow"></span></th>
+            <th data-sort="name">Name <span class="sort-arrow"></span></th>
+            <th data-sort="category">Category <span class="sort-arrow"></span></th>
+            <th data-sort="tvl">TVL <span class="sort-arrow"></span></th>
+            <th data-sort="change_7d">7d % <span class="sort-arrow"></span></th>
+            <th data-sort="age_years">Age <span class="sort-arrow"></span></th>
+            <th data-sort="implied_value_usd">Implied (Low–High) <span class="sort-arrow"></span></th>
+            <th data-sort="odds_mid">Odds <span class="sort-arrow"></span></th>
+            <th data-sort="usd_per_hour">$/hr <span class="sort-arrow"></span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section id="detail" class="detail-panel" hidden></section>
+    <section class="methodology">
+      <h2>Methodology</h2>
+      <h3>Formula</h3>
+      <pre class="formula" id="formula"></pre>
+      <h3>Held-Out Tests</h3>
+      <div class="test-tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-test="wf">Walk-Forward</button>
+        <button role="tab" aria-selected="false" data-test="loo">Leave-One-Out</button>
+      </div>
+      <table class="test-table" id="test-table"><thead><tr><th>Variant</th><th>Median |log err|</th><th>Mean |log err|</th><th>Spearman ρ</th><th>Lift (med)</th></tr></thead><tbody></tbody></table>
+      <p class="test-note" id="test-note"></p>
+      <h3>Term Selection</h3>
+      <p class="term-note">Growth weight 0.10 is neutral in both tests (Δ<0.01); weights 0.3–0.5 failed walk-forward and were dropped. Maturity carries the lift (walk-forward median 1.65→1.44). Mean |log err| and Spearman do NOT improve — the ratio distribution is extremely heavy-tailed, so the mean is dominated by a few giant outliers.</p>
+      <h3>Coverage Classification (758 protocols)</h3>
+      <table class="cov-table"><thead><tr><th>Bucket</th><th>Count</th></tr></thead><tbody id="cov-body"></tbody></table>
+      <h3>Farm Cost Model & Haircut</h3>
+      <p class="farm-note">Gas per tx: Ethereum $4, Arbitrum/Optimism/Base/Polygon $0.15, Solana $0.02, Binance $0.30, Avalanche $0.50, Tron $1, Bitcoin $3, Hyperliquid/Monad $0.05, other $0.50. Capital deployed per step (by TVL): ≥$500M $2,000; $100–500M $1,000; $25–100M $500; <$25M $200. Capital is NOT a cost (returned on exit); total_cost_usd = gas + bridge fees only. Horizon: 8 weeks weekly check-ins (0.5h each). Haircut = 0.10 (airdrop pool share) × 1/5000 (farmer share) = 0.00002. $/hr = (implied × odds_mid × 0.00002 − cost) / hours.</p>
+    </section>
+  </main>
+</div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
